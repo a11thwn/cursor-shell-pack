@@ -1,0 +1,33 @@
+format = """
+$directory$git_branch$git_state$nodejs$python$cmd_duration
+$character
+"""
+
+[character]
+success_symbol = "[➜](bold green)"
+error_symbol   = "[✗](bold red)"
+
+[directory]
+truncation_length = 3
+style = "bold blue"
+read_only = "🔒"
+
+[git_branch]
+symbol = "🌱 "
+style  = "bold purple"
+
+[git_state]
+style  = "bold red"
+format = ' [$state( $progress_current/$progress_total)]($style) '
+
+[nodejs]
+format = "⬢ [$version](bold green) "
+detect_files = ["package.json", ".node-version", ".nvmrc"]
+
+[python]
+format = "🐍 [$version](bold yellow) "
+detect_files = ["pyproject.toml", "requirements.txt", "setup.py", ".python-version"]
+
+[cmd_duration]
+min_time = 2000
+format   = "⏱ [$duration](bold cyan) "
